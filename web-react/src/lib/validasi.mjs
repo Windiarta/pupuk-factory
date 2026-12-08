@@ -2,7 +2,7 @@
 // Backend (api-go) tetap sumber kebenaran: lihat docs/adr/0002-validasi-di-backend.md.
 // Mengembalikan pesan error (string) atau null kalau valid.
 
-import { bacaAngka } from "./angka.mjs";
+import { bacaAngka, maksimalDuaDesimal } from "./angka.mjs";
 
 export const KOMODITAS = ["padi", "jagung", "kedelai"];
 export const TINGKAT_HARA = ["rendah", "sedang", "tinggi"];
@@ -17,6 +17,9 @@ export function validasiForm({ nama_petani, komoditas, luas_ha, hara_tanah = {} 
   const luas = bacaAngka(luas_ha);
   if (!Number.isFinite(luas) || luas <= 0) {
     return "Luas lahan harus lebih dari 0";
+  }
+  if (!maksimalDuaDesimal(luas)) {
+    return "Luas lahan maksimal 2 angka desimal";
   }
   const { n, p, k } = hara_tanah;
   if (![n, p, k].every((h) => TINGKAT_HARA.includes(h))) {

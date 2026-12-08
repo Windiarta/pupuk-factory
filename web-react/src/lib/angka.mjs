@@ -7,3 +7,9 @@ export function bacaAngka(teks) {
   if (t === "") return NaN;
   return Number(t.replace(",", "."));
 }
+
+// maksimalDuaDesimal: true bila angka punya paling banyak 2 angka di belakang koma.
+// Toleransi kecil menyerap galat pembulatan float (mis. 0,1 × 100 = 10,000000000000002).
+export function maksimalDuaDesimal(angka) {
+  return Math.abs(angka * 100 - Math.round(angka * 100)) < 1e-9;
+}

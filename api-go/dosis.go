@@ -61,6 +61,9 @@ func hitungDosis(komoditas string, luasHa float64, hara HaraTanah) (Dosis, error
 	if !(luasHa > 0) {
 		return Dosis{}, errors.New("Luas lahan harus lebih dari 0")
 	}
+	if !maksimalDuaDesimal(luasHa) {
+		return Dosis{}, errors.New("Luas lahan maksimal 2 angka desimal")
+	}
 	return Dosis{
 		UreaKg: bulat(float64(dasar.UreaKg) * fN * luasHa),
 		SP36Kg: bulat(float64(dasar.SP36Kg) * fP * luasHa),
@@ -69,6 +72,12 @@ func hitungDosis(komoditas string, luasHa float64, hara HaraTanah) (Dosis, error
 }
 
 func bulat(x float64) int { return int(math.Round(x)) }
+
+// maksimalDuaDesimal melaporkan apakah x punya paling banyak 2 angka di belakang koma.
+// Toleransi kecil menyerap galat pembulatan float64 (mis. 0,1 × 100 = 10,000000000000002).
+func maksimalDuaDesimal(x float64) bool {
+	return math.Abs(x*100-math.Round(x*100)) < 1e-9
+}
 
 // hitungKarung mengubah dosis (kg) menjadi jumlah karung per jenis pupuk.
 func hitungKarung(d Dosis) Karung {

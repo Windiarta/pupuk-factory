@@ -25,6 +25,26 @@ test("luas lahan 0, negatif, atau kosong ditolak", () => {
   }
 });
 
+test("luas lahan maksimal dua angka desimal diterima", () => {
+  for (const luas_ha of ["1.25", "0.5", "12", "2.05", "1,25"]) {
+    assert.equal(
+      validasiForm({ nama_petani: "Pak Tani", komoditas: "padi", luas_ha, hara_tanah: sedang }),
+      null,
+      `luas_ha = ${JSON.stringify(luas_ha)}`,
+    );
+  }
+});
+
+test("luas lahan lebih dari dua angka desimal ditolak", () => {
+  for (const luas_ha of ["1.234", "0.005", "2.555", "1,234"]) {
+    assert.equal(
+      validasiForm({ nama_petani: "Pak Tani", komoditas: "padi", luas_ha, hara_tanah: sedang }),
+      "Luas lahan maksimal 2 angka desimal",
+      `luas_ha = ${JSON.stringify(luas_ha)}`,
+    );
+  }
+});
+
 test("hara tanah belum dipilih ditolak", () => {
   assert.equal(
     validasiForm({ nama_petani: "Pak Tani", komoditas: "jagung", luas_ha: "1", hara_tanah: { n: "sedang", p: "", k: "sedang" } }),
