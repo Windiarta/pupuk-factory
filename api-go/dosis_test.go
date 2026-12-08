@@ -52,6 +52,16 @@ func TestHitungDosisInputSalah(t *testing.T) {
 	}
 }
 
+func TestHitungDosisLuasTidakValid(t *testing.T) {
+	sedang := HaraTanah{N: "sedang", P: "sedang", K: "sedang"}
+	for _, luas := range []float64{0, -1, -2.5} {
+		_, err := hitungDosis("padi", luas, sedang)
+		if err == nil || err.Error() != "Luas lahan harus lebih dari 0" {
+			t.Errorf("luas %v: error = %v, ingin %q", luas, err, "Luas lahan harus lebih dari 0")
+		}
+	}
+}
+
 func TestJumlahKarung(t *testing.T) {
 	kasus := map[int]int{0: 0, 1: 1, 50: 1, 51: 2, 120: 3, 250: 5}
 	for kg, ingin := range kasus {

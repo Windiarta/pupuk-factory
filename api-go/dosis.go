@@ -58,6 +58,9 @@ func hitungDosis(komoditas string, luasHa float64, hara HaraTanah) (Dosis, error
 	if !okN || !okP || !okK {
 		return Dosis{}, errors.New("Hara tanah N, P, dan K harus rendah, sedang, atau tinggi")
 	}
+	if !(luasHa > 0) {
+		return Dosis{}, errors.New("Luas lahan harus lebih dari 0")
+	}
 	return Dosis{
 		UreaKg: bulat(float64(dasar.UreaKg) * fN * luasHa),
 		SP36Kg: bulat(float64(dasar.SP36Kg) * fP * luasHa),
