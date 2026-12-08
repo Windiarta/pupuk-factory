@@ -3,7 +3,7 @@
   // Key model TIDAK ditulis di sini: dibaca dari variabel lingkungan MODEL_API_KEY (secret CI / export lokal).
   // Ganti baseURL + nama model bila memakai penyedia lain (di Pupuk: endpoint Databricks AI Gateway).
   "$schema": "https://opencode.ai/config.json",
-  "model": "tch/deepseek-v4.1-flash-1017",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
   "provider": {
     "deepseek": {
       "npm": "@ai-sdk/openai-compatible",
