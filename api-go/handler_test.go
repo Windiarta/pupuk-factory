@@ -109,6 +109,40 @@ func TestAmbilRekomendasi(t *testing.T) {
 	}
 }
 
+func TestAmbilRekomendasiTidakDitemukan(t *testing.T) {
+	h := NewRouter(NewStore())
+	kirim(t, h, http.MethodPost, "/rekomendasi", `{"nama_petani":"Bu Sari","komoditas":"jagung","luas_ha":1,"hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`)
+
+	rec := kirim(t, h, http.MethodGet, "/rekomendasi/999", "")
+	if rec.Code != http.StatusNotFound {
+		t.Fatalf("status = %d, ingin 404", rec.Code)
+	}
+	var e map[string]string
+	if err := json.NewDecoder(rec.Body).Decode(&e); err != nil {
+		t.Fatal(err)
+	}
+	if e["error"] != "Rekomendasi tidak ditemukan" {
+		t.Errorf("error = %q, ingin %q", e["error"], "Rekomendasi tidak ditemukan")
+	}
+}
+
+func TestAmbilRekomendasiAdaMengembalikanData(t *testing.T) {
+	h := NewRouter(NewStore())
+	kirim(t, h, http.MethodPost, "/rekomendasi", `{"nama_petani":"Bu Sari","komoditas":"jagung","luas_ha":1,"hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`)
+
+	rec := kirim(t, h, http.MethodGet, "/rekomendasi/1", "")
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, ingin 200", rec.Code)
+	}
+	var r Rekomendasi
+	if err := json.NewDecoder(rec.Body).Decode(&r); err != nil {
+		t.Fatal(err)
+	}
+	if r.ID != 1 || r.NamaPetani != "Bu Sari" {
+		t.Errorf("hasil = %+v, ingin id 1 nama Bu Sari", r)
+	}
+}
+
 func TestRingkasan(t *testing.T) {
 	h := NewRouter(NewStore())
 	kirim(t, h, http.MethodPost, "/rekomendasi", `{"nama_petani":"Pak Tani","komoditas":"padi","luas_ha":1,"hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`)
