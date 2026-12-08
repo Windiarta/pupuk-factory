@@ -62,6 +62,21 @@ func TestHitungDosisLuasTidakValid(t *testing.T) {
 	}
 }
 
+func TestHitungDosisLuasMaksimalDuaDesimal(t *testing.T) {
+	sedang := HaraTanah{N: "sedang", P: "sedang", K: "sedang"}
+	for _, luas := range []float64{1.25, 0.5, 12, 2.05} {
+		if _, err := hitungDosis("padi", luas, sedang); err != nil {
+			t.Errorf("luas %v seharusnya diterima, dapat error: %v", luas, err)
+		}
+	}
+	for _, luas := range []float64{1.234, 0.005, 2.555} {
+		_, err := hitungDosis("padi", luas, sedang)
+		if err == nil || err.Error() != "Luas lahan maksimal 2 angka desimal" {
+			t.Errorf("luas %v: error = %v, ingin %q", luas, err, "Luas lahan maksimal 2 angka desimal")
+		}
+	}
+}
+
 func TestJumlahKarung(t *testing.T) {
 	kasus := map[int]int{0: 0, 1: 1, 50: 1, 51: 2, 120: 3, 250: 5}
 	for kg, ingin := range kasus {

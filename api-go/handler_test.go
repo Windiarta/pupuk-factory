@@ -58,6 +58,7 @@ func TestBuatRekomendasiDitolak(t *testing.T) {
 		{"luas lahan 0", `{"nama_petani":"Pak Tani","komoditas":"padi","luas_ha":0,"hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`, "Luas lahan harus lebih dari 0"},
 		{"luas lahan negatif", `{"nama_petani":"Pak Tani","komoditas":"padi","luas_ha":-2,"hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`, "Luas lahan harus lebih dari 0"},
 		{"luas lahan tidak dikirim", `{"nama_petani":"Pak Tani","komoditas":"padi","hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`, "Luas lahan harus lebih dari 0"},
+		{"luas lahan lebih dari dua desimal", `{"nama_petani":"Pak Tani","komoditas":"padi","luas_ha":1.234,"hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`, "Luas lahan maksimal 2 angka desimal"},
 	}
 	for _, k := range kasus {
 		t.Run(k.nama, func(t *testing.T) {
@@ -79,6 +80,16 @@ func TestBuatRekomendasiNamaTerisiDiterima(t *testing.T) {
 	rec := kirim(t, NewRouter(NewStore()), http.MethodPost, "/rekomendasi", body)
 	if rec.Code != http.StatusCreated {
 		t.Fatalf("status = %d, ingin 201; body %s", rec.Code, rec.Body)
+	}
+}
+
+func TestBuatRekomendasiLuasDuaDesimalDiterima(t *testing.T) {
+	for _, luas := range []string{"1.25", "0.5", "12", "2.05"} {
+		body := `{"nama_petani":"Pak Tani","komoditas":"padi","luas_ha":` + luas + `,"hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`
+		rec := kirim(t, NewRouter(NewStore()), http.MethodPost, "/rekomendasi", body)
+		if rec.Code != http.StatusCreated {
+			t.Errorf("luas %s: status = %d, ingin 201; body %s", luas, rec.Code, rec.Body)
+		}
 	}
 }
 
