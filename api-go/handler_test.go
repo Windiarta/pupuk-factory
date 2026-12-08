@@ -55,6 +55,9 @@ func TestBuatRekomendasiDitolak(t *testing.T) {
 		{"nama petani hanya spasi", `{"nama_petani":"   ","komoditas":"padi","luas_ha":1,"hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`, "Nama petani wajib diisi"},
 		{"komoditas tidak dikenal", `{"nama_petani":"Pak Tani","komoditas":"tebu","luas_ha":1,"hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`, "Komoditas harus padi, jagung, atau kedelai"},
 		{"hara salah", `{"nama_petani":"Pak Tani","komoditas":"padi","luas_ha":1,"hara_tanah":{"n":"x","p":"sedang","k":"sedang"}}`, "Hara tanah N, P, dan K harus rendah, sedang, atau tinggi"},
+		{"luas lahan 0", `{"nama_petani":"Pak Tani","komoditas":"padi","luas_ha":0,"hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`, "Luas lahan harus lebih dari 0"},
+		{"luas lahan negatif", `{"nama_petani":"Pak Tani","komoditas":"padi","luas_ha":-2,"hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`, "Luas lahan harus lebih dari 0"},
+		{"luas lahan tidak dikirim", `{"nama_petani":"Pak Tani","komoditas":"padi","hara_tanah":{"n":"sedang","p":"sedang","k":"sedang"}}`, "Luas lahan harus lebih dari 0"},
 	}
 	for _, k := range kasus {
 		t.Run(k.nama, func(t *testing.T) {
