@@ -1,6 +1,6 @@
-# Draft Blueprint Software Factory
+# Draft Blueprint Software Factory (contoh terisi)
 
-Status: **draft** (diisi di H2S1, dirapikan setelah Hari 2/3).
+Status: **draft** (contoh kunci). Kolom "Sekarang di tim Anda" berisi **contoh tim fiktif**; tim Anda menulis kondisinya sendiri.
 
 **Apa ini:** rancangan bagaimana **alur blueprint** di bawah akan dipakai di **tim kerja Anda di kantor**, bukan untuk kelas. Untuk tiap tahap: cara kerja tim **sekarang**, rencana **target** (alur yang dirakit di latihan sebagai contoh), **siapa** yang bertanggung jawab, dan **di mana manusia wajib memutuskan**.
 
@@ -8,55 +8,18 @@ Status: **draft** (diisi di H2S1, dirapikan setelah Hari 2/3).
 ① Intake → ② Triage → ③ Spec → ④ Implement → ⑤ Verify → ⑥ Review ✋ → ⑦ Merge & deploy ✋ → ⑧ Monitor → (kembali ke ①)
 ```
 
-Isi tabel di bawah. Belum tahu caranya? Baca **Cara mengisi** di bagian bawah file ini.
-
 | Tahap | Alat di latihan | Sekarang di tim Anda | Target di tim Anda | Pemilik (peran) | Gate ✋ |
 |---|---|---|---|---|---|
-| ① Intake: laporan masuk | Slack `#bug-report` | | | | |
-| ② Triage: laporan → tiket | bot `triage/` + model AI → Linear | | | | |
-| ③ Spec: apa yang benar | kriteria di tiket · Kiro spec · AGENTS.md, steering, ADR | | | | |
-| ④ Implement: tiket → kode | agent OpenCode di GitHub Actions (`agent.yml`) | | | | |
-| ⑤ Verify: cek otomatis | `ci.yml` (build, test, SAST) + `ai-review.yml` | | | | |
-| ⑥ Review: keputusan | PR GitHub + `docs/checklist-review.md` | | | | |
-| ⑦ Merge & deploy | `gh pr merge` (sesudah merge: jalur rilis tim) | | | | |
-| ⑧ Monitor: error produksi | Sentry → Slack → kembali ke ② | | | | |
-
-## Cara mengisi (baca sebelum mengisi tabel)
-
-**Langkah singkat (±15 menit):**
-1. Baca skema alur blueprint di atas (penjelasan lengkap: panduan H2S1 langkah 1).
-2. Isi tabel **baris demi baris**, dari ① sampai ⑧.
-3. Untuk setiap baris, isi 4 kolom kosong dengan **1–2 kalimat pendek**.
-4. Tidak tahu? Tulis **"belum tahu, perlu tanya"**. Itu jawaban yang sah.
-5. Simpan file. Jangan commit dulu (ikut commit di H2S2-1).
-
-**Arti tiap kolom:**
-
-| Kolom | Pertanyaan yang dijawab | Contoh untuk ① Intake |
-|---|---|---|
-| **Alat di latihan** | *(sudah terisi, jangan diubah)* Alat apa yang dipakai di kelas | Slack `#bug-report` |
-| **Sekarang di tim Anda** | Di kantor, **hari ini**, tahap ini dikerjakan bagaimana? Pakai alat apa? Masalahnya apa? | Laporan lewat WhatsApp ke developer tertentu, sering tanpa langkah reproduksi |
-| **Target di tim Anda** | Kalau alur blueprint dipakai di kantor, tahap ini nanti seperti apa? | Satu channel laporan + format: apa dilakukan, apa terjadi, apa diharapkan |
-| **Pemilik (peran)** | **Jabatan/peran** siapa yang bertanggung jawab? (bukan nama orang) | Tech lead squad |
-| **Gate ✋** | Apakah manusia **wajib memutuskan** di tahap ini? Kalau tidak ada, tulis `—` | — |
-
-**Pertanyaan pemancing bila buntu:**
-- ① ② "Kalau ada bug hari ini, siapa yang tahu pertama, lewat apa, dan dicatat di mana?"
-- ③ "Bagaimana developer tahu hasil yang benar itu seperti apa?"
-- ④ ⑤ "Siapa menulis kode? Apakah test dijalankan otomatis?"
-- ⑥ ⑦ "Siapa memeriksa kode sebelum naik? Siapa yang boleh menaikkan ke produksi?"
-- ⑧ "Bagaimana kami tahu ada error di produksi?"
-
-**Tips kolom Target:** salin isi *Alat di latihan*, lalu ganti alatnya dengan alat di kantor (mis. Slack → Teams, Linear → Jira, model latihan → AI gateway kantor). Bagian yang di latihan masih di **laptop** (bot triage ②) → targetnya di server yang selalu menyala.
-
-**Tanda selesai:**
-- [ ] 8 baris terisi, minimal kolom *Sekarang* dan *Target*
-- [ ] Kolom *Pemilik* berisi peran, bukan nama orang
-- [ ] Ada gate ✋ minimal di ⑥ Review dan ⑦ Merge & deploy
-
-Contoh lengkap yang sudah terisi: `less ~/dokumen_peserta/kunci/H2S1/docs/blueprint-software-factory.md`
+| ① Intake: laporan masuk | Slack `#bug-report` | Laporan lewat WhatsApp/email ke developer tertentu; sering tanpa langkah reproduksi | Satu channel laporan + format (apa dilakukan, apa terjadi, apa diharapkan); hanya anggota tim boleh melapor | Tech lead squad | — |
+| ② Triage: laporan → tiket | bot `triage/` + model AI → Linear | Tech lead membaca dan membuat tiket manual (kadang lupa) | Bot di server internal (bukan laptop), model lewat AI gateway kantor; kode memeriksa jawaban model | Platform/DevEx | Kriteria kurang → manusia melengkapi tiket |
+| ③ Spec: apa yang benar | kriteria di tiket · Kiro spec · AGENTS.md, steering, ADR | Kebutuhan dijelaskan lisan; tidak ada aturan repo tertulis | Bug: kriteria 2 sisi (gagal + berhasil); fitur besar: spec wajib; AGENTS.md di tiap repo | Developer + product owner | G1: tiket punya kriteria yang bisa dites |
+| ④ Implement: tiket → kode | agent OpenCode di GitHub Actions (`agent.yml`) | Developer menulis kode sendiri (kadang dibantu Copilot) | Tiket berlabel siap-agent dikerjakan agent di CI, izin minimum, tidak boleh mengubah file aturan | Developer | — |
+| ⑤ Verify: cek otomatis | `ci.yml` (build, test, SAST) + `ai-review.yml` | Test dijalankan manual di laptop, tidak selalu | CI wajib hijau sebelum review; + coverage minimum, uji keamanan di staging | Platform/DevEx | Gate otomatis: CI hijau |
+| ⑥ Review: keputusan | PR GitHub + `docs/checklist-review.md` | Review informal, tanpa checklist | Review dengan checklist + Definition of Done; komentar AI = saran, bukan keputusan | Reviewer squad | **G2: approve manusia** |
+| ⑦ Merge & deploy | `gh pr merge` (sesudah merge: jalur rilis tim) | Merge oleh siapa saja, deploy manual ke server | Branch protection + CODEOWNERS; sesudah merge ikut jalur rilis tim yang sudah ada, produksi tetap ✋ | Tech lead | G3: approval rilis |
+| ⑧ Monitor: error produksi | Sentry → Slack → kembali ke ② | Error diketahui dari keluhan pengguna | Alert error baru → tiket otomatis; tautan error ↔ tiket otomatis, alert ganda digabung | On-call squad | Tautkan error ↔ tiket sebelum merge |
 
 ## Lapisan lintas-tahap (diisi di Hari 3)
-- **Model & biaya:** → `hari3/`
-- **Governance:** → `hari3/kebijakan-guardrail.md`
-- **Metrik:** → `hari3/metrik.mjs`
+- **Model & biaya:** dua model (triage murah, agent/review lebih kuat); target: routing + budget per squad di gateway → `hari3/`.
+- **Governance:** izin minimum per token (Slack 2 scope, Linear 1 team, PAT 1 repo), secret tidak di chat/log → `hari3/kebijakan-guardrail.md`.
+- **Metrik:** PR agent, rework, biaya per merged PR → `hari3/metrik.mjs`.
