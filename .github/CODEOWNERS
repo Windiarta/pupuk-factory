@@ -1,0 +1,7 @@
+# Ganti AKUN-ANDA dengan username GitHub pemilik repo.
+# File aturan agent dan workflow CI wajib direview pemilik, supaya agent tidak bisa melonggarkan aturan diam-diam.
+/.github/                  @AKUN-ANDA
+/AGENTS.md                 @AKUN-ANDA
+/opencode.jsonc            @AKUN-ANDA
+/.kiro/steering/           @AKUN-ANDA
+/docs/checklist-review.md  @AKUN-ANDA
