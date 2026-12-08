@@ -160,6 +160,21 @@ func TestRingkasan(t *testing.T) {
 	}
 }
 
+func TestRingkasanTanpaDataTidakPanic(t *testing.T) {
+	rec := kirim(t, NewRouter(NewStore()), http.MethodGet, "/ringkasan", "")
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status = %d, ingin 200; body %s", rec.Code, rec.Body)
+	}
+	var r Ringkasan
+	if err := json.NewDecoder(rec.Body).Decode(&r); err != nil {
+		t.Fatal(err)
+	}
+	ingin := Ringkasan{}
+	if r != ingin {
+		t.Errorf("ringkasan = %+v, ingin %+v", r, ingin)
+	}
+}
+
 func TestDaftarKomoditas(t *testing.T) {
 	rec := kirim(t, NewRouter(NewStore()), http.MethodGet, "/komoditas", "")
 	if rec.Code != http.StatusOK {
