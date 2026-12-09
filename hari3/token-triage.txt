@@ -1,0 +1,75 @@
+Klasifikasi: {
+  jenis: 'bug',
+  prioritas: 3,
+  judul: '[Bug] GET /rekomendasi/999 mengembalikan 500, harus 404',
+  kriteria: [
+    'GET /rekomendasi/999 untuk ID yang tidak ditemukan → status 404 dengan pesan "rekomendasi tidak ditemukan"',
+    'GET /rekomendasi/{id} untuk ID yang ada → status 200 dan data rekomendasi ditampilkan',
+    'Respons untuk ID yang tidak ditemukan tidak boleh berupa status 500 atau panic'
+  ],
+  area: 'api-go',
+  siap_agent: true,
+  sumber: 'llm',
+  usage: {
+    completion_tokens: 685,
+    prompt_tokens: 1183,
+    total_tokens: 1868,
+    completion_tokens_details: {
+      accepted_prediction_tokens: null,
+      audio_tokens: null,
+      reasoning_tokens: 534,
+      rejected_prediction_tokens: null
+    },
+    prompt_tokens_details: { audio_tokens: null, cached_tokens: 1152 }
+  }
+}
+LINEAR_API_KEY / LINEAR_TEAM_ID kosong → tiket tidak dibuat (mode kering).
+Klasifikasi: {
+  jenis: 'feature',
+  prioritas: 3,
+  judul: '[Fitur] Tambah tombol export riwayat rekomendasi ke CSV',
+  kriteria: [
+    'Halaman riwayat rekomendasi menampilkan tombol "Export CSV"',
+    'Klik tombol export saat riwayat berisi data → file CSV terunduh dan memuat data riwayat rekomendasi',
+    'Klik tombol export saat riwayat kosong → tidak menghasilkan file CSV kosong dan tampil penanganan yang jelas (mis. tombol nonaktif atau pesan)',
+    'Data CSV yang terunduh tetap dapat dibuka dan kolomnya terbaca dengan benar'
+  ],
+  area: 'web-react',
+  siap_agent: true,
+  sumber: 'llm',
+  usage: {
+    completion_tokens: 514,
+    prompt_tokens: 1168,
+    total_tokens: 1682,
+    completion_tokens_details: {
+      accepted_prediction_tokens: null,
+      audio_tokens: null,
+      reasoning_tokens: 356,
+      rejected_prediction_tokens: null
+    },
+    prompt_tokens_details: { audio_tokens: null, cached_tokens: 0 }
+  }
+}
+LINEAR_API_KEY / LINEAR_TEAM_ID kosong → tiket tidak dibuat (mode kering).
+Klasifikasi: {
+  jenis: 'bukan_laporan',
+  prioritas: 4,
+  judul: 'Bukan laporan',
+  kriteria: [],
+  area: 'lainnya',
+  siap_agent: false,
+  sumber: 'llm',
+  usage: {
+    completion_tokens: 157,
+    prompt_tokens: 1159,
+    total_tokens: 1316,
+    completion_tokens_details: {
+      accepted_prediction_tokens: null,
+      audio_tokens: null,
+      reasoning_tokens: 117,
+      rejected_prediction_tokens: null
+    },
+    prompt_tokens_details: { audio_tokens: null, cached_tokens: 0 }
+  }
+}
+Bukan laporan → tiket tidak dibuat.
